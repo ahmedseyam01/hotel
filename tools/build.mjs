@@ -53,7 +53,7 @@ for(const name of await readdir(join(src,'fonts'))){
  else if(name.endsWith('.txt'))await copyFile(join(src,'fonts',name),join(fontDir,name));
 }
 await emit('fonts.css',fontCss);
-for(const name of ['style.css','approval.css','burgundy.css','performance.css'])await emit(name,images((await readFile(join(css,name),'utf8')).replace(/@import\s+url\(['"]?https:\/\/fonts\.googleapis\.com\/[^)]+\);?/g,'')));
+for(const name of ['colors.css','style.css','approval.css','burgundy.css','performance.css'])await emit(name,images((await readFile(join(css,name),'utf8')).replace(/@import\s+url\(['"]?https:\/\/fonts\.googleapis\.com\/[^)]+\);?/g,'')));
 await emit('three.module.js',await readFile(join(vendor,'three.module.js'),'utf8'));
 await emit('batch-model.js',(await readFile(join(js3d,'batch-model.js'),'utf8')).replace('../vendor/three.module.js','./'+emitted['three.module.js']));
 let dome=await readFile(join(js3d,'dome-model.js'),'utf8');dome=dome.replace('../vendor/three.module.js','./'+emitted['three.module.js']).replace('./batch-model.js','./'+emitted['batch-model.js']);await emit('dome-model.js',dome);
@@ -69,7 +69,7 @@ async function pages(dir,relative=''){
   else if(item.isFile()&&item.name.endsWith('.html')){
    let html=images(await readFile(join(dir,item.name),'utf8'));
    html=html.replace(/<link[^>]+(?:fonts\.googleapis\.com|fonts\.gstatic\.com)[^>]*>/g,'');
-   html=html.replace('</head>',`<link rel="stylesheet" href="/${emitted['fonts.css']}"><link rel="stylesheet" href="/${emitted['performance.css']}"></head>`);
+   html=html.replace('</head>',`<link rel="stylesheet" href="/${emitted['colors.css']}"><link rel="stylesheet" href="/${emitted['fonts.css']}"><link rel="stylesheet" href="/${emitted['performance.css']}"></head>`);
    for(const [original,file] of Object.entries(emitted))html=html.replace(new RegExp(`(["'])${original.replace(/\./g,'\\.')}(?:\\?[^"']*)?(["'])`,'g'),`$1/${file}$2`);
    html=html.replace(/<script src=/g,'<script defer src=');
    html=html.replace('</body>',`<script defer src="/${emitted['seo.js']}"></script></body>`);
@@ -112,7 +112,7 @@ ${seo.indexable?'':'Header always set X-Robots-Tag "noindex, nofollow"'}
 </IfModule>
 `);
 const version=hash(JSON.stringify(emitted));
-const shell=['asset-map.js','runtime.js','app.js','edition.js','approval.js','style.css','approval.css','burgundy.css','performance.css','fonts.css'].map(n=>'/'+emitted[n]);
+const shell=['asset-map.js','runtime.js','app.js','edition.js','approval.js','colors.css','style.css','approval.css','burgundy.css','performance.css','fonts.css'].map(n=>'/'+emitted[n]);
 const sw=`const VERSION=${JSON.stringify(version)},STATIC='hotel-static-'+VERSION,PAGES='hotel-pages-'+VERSION,CORE=${JSON.stringify(shell)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(STATIC).then(c=>c.addAll(CORE))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const keys=await caches.keys();for(const prefix of ['hotel-static-','hotel-pages-']){const old=keys.filter(k=>k.startsWith(prefix)&&k!==prefix+VERSION);for(const k of old.slice(0,-1))await caches.delete(k);}await self.clients.claim();})()));

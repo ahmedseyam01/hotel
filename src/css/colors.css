@@ -1,0 +1,36 @@
+/* All site colours live here ("Coffee": espresso, cream and caramel). Change a value once and every page follows.
+   Transparent tints in the other files are mixed from these with color-mix().
+   Exception: the contact icons in burgundy.css are data-URL SVGs, which cannot read variables, so they repeat --c-heading. */
+:root{
+ /* light surfaces */
+ --c-page:#f3ece2;
+ --c-page-alt:#e7dccd;
+ --c-card:#fcf8f1;
+ --c-field:#fffdf9;
+ --c-field-hover:#ffffff;
+ /* text and lines on light surfaces */
+ --c-heading:#38261d;
+ --c-text:#4a3d35;
+ --c-text-muted:#61524a;
+ --c-link:#84512c;
+ --c-line:#8f7b69;
+ /* main action: buttons, selected tabs, tags */
+ --c-primary:#4a3226;
+ --c-primary-hover:#634535;
+ --c-primary-hover-text:#84512c;
+ --c-on-primary:#f8ecda;
+ /* caramel, used on dark areas */
+ --c-accent:#e0c29a;
+ --c-accent-soft:#d3b48a;
+ --c-accent-light:#f3dcbb;
+ --c-accent-deep:#b38d60;
+ --c-on-accent:#2a1b14;
+ --c-on-dark:#f6ebdc;
+ /* dark areas: header, photo shades, 3D section, footer */
+ --c-nav:#2a1b14;
+ --c-band:#4a3226;
+ --c-night:#2a1b14;
+ --c-night-deep:#1d120d;
+ --c-shadow:#2a1b14;
+ --c-scheme:light;
+}

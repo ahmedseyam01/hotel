@@ -23,7 +23,7 @@ The build and prerender commands create `dist/` (not committed). Prerender requi
 src/
   index.html, 404.html      home page and not-found page
   <route>/index.html        one folder per URL (rooms/, about-us/, contact-us/, blog/…)
-  css/                      style.css → approval.css → burgundy.css (loaded in this order), performance.css
+  css/                      colors.css (every colour, edit here), style.css → approval.css → burgundy.css (loaded in this order), performance.css
   js/                       app.js (home), approval.js (all pages, translations), runtime.js, seo.js, edition.js
   js/3d/                    scene.js, dome-model.js, batch-model.js (loaded only when the 3D view is opened)
   js/vendor/                three.module.js (third-party, do not edit)
