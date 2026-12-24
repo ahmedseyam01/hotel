@@ -32,6 +32,7 @@ try {
    const copy=document.documentElement.cloneNode(true);
    // These are reconstructed by the existing page scripts, avoiding duplicate dialogs on hydration.
    if(document.body.dataset.page!=='home')copy.querySelectorAll('dialog').forEach(node=>node.remove());
+   copy.querySelectorAll('.hotel-consent-panel').forEach(node=>node.remove()); // Shown only to a visitor who has not chosen yet.
    copy.querySelectorAll('script[src]').forEach(node=>node.setAttribute('defer',''));
    return '<!doctype html>'+copy.outerHTML;
   });

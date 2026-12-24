@@ -18,12 +18,12 @@ await rm(out,{recursive:true,force:true});await mkdir(join(out,'assets'),{recurs
 const hash=data=>createHash('sha256').update(data).digest('hex').slice(0,12);
 const aliases={},info={},replacement=new Map(),measure={originalImageBytes:0,optimizedBaseImageBytes:0,responsiveImageBytes:0};
 for(const name of await readdir(join(src,'assets'))){
- if(!/\.(jpg|png)$/i.test(name))continue;
+ if(!/\.(jpg|png|webp)$/i.test(name))continue;
  const input=await readFile(join(src,'assets',name)),image=sharp(input),meta=await image.metadata();
  measure.originalImageBytes+=input.length;
  const stem=name.replace(/\.[^.]+$/,'');
  const width=meta.width, height=meta.height;
- const base=await image.clone().webp({quality:88,effort:6}).toBuffer();
+ const base=/\.webp$/i.test(name)?input:await image.clone().webp({quality:88,effort:6}).toBuffer(); // WebP sources are already compressed.
  const file=`${stem}.${hash(base)}.webp`;await writeFile(join(out,'assets',file),base);
  measure.optimizedBaseImageBytes+=base.length;
  const variants=[];
@@ -60,6 +60,8 @@ let dome=await readFile(join(js3d,'dome-model.js'),'utf8');dome=dome.replace('..
 let scene=images(await readFile(join(js3d,'scene.js'),'utf8'));scene=scene.replace('../vendor/three.module.js','./'+emitted['three.module.js']).replace('./dome-model.js?v=7','./'+emitted['dome-model.js']);await emit('scene.js',scene);
 let runtime=await readFile(join(js,'runtime.js'),'utf8');runtime=runtime.replace('./3d/scene.js','./'+emitted['scene.js']);await emit('runtime.js',runtime);
 await emit('asset-map.js',`window.__HOTEL_SEO__=${JSON.stringify(seo)};window.__HOTEL_ASSETS__=${JSON.stringify(info)};window.__HOTEL_ASSET_ALIASES__=${JSON.stringify(aliases)};window.hotelAssetUrl=name=>window.__HOTEL_ASSET_ALIASES__[name]?.src||('assets/'+name);`);
+await emit('guides.js',await readFile(join(js,'guides.js'),'utf8'));
+await emit('consent.js',await readFile(join(js,'consent.js'),'utf8'));
 await emit('seo.js',await readFile(join(js,'seo.js'),'utf8'));
 for(const name of ['app.js','edition.js','approval.js'])await emit(name,images(await readFile(join(js,name),'utf8')));
 const routes=[];
@@ -73,7 +75,7 @@ async function pages(dir,relative=''){
    for(const [original,file] of Object.entries(emitted))html=html.replace(new RegExp(`(["'])${original.replace(/\./g,'\\.')}(?:\\?[^"']*)?(["'])`,'g'),`$1/${file}$2`);
    html=html.replace(/<script src=/g,'<script defer src=');
    html=html.replace('</body>',`<script defer src="/${emitted['seo.js']}"></script></body>`);
-   html=html.replace(/(<script defer src=)/,`<script defer src="/${emitted['asset-map.js']}"></script><script defer src="/${emitted['runtime.js']}"></script>$1`);
+   html=html.replace(/(<script defer src=)/,`<script defer src="/${emitted['asset-map.js']}"></script><script defer src="/${emitted['runtime.js']}"></script><script defer src="/${emitted['guides.js']}"></script><script defer src="/${emitted['consent.js']}"></script>$1`);
    // Responsive hero attributes are emitted into HTML, before any JS runs.
    html=html.replace(/<img\b[^>]*>/g,tag=>{
     const match=tag.match(/src="(?:assets\/|\/assets\/)([^"]+)"/);if(!match)return tag;
@@ -112,7 +114,7 @@ ${seo.indexable?'':'Header always set X-Robots-Tag "noindex, nofollow"'}
 </IfModule>
 `);
 const version=hash(JSON.stringify(emitted));
-const shell=['asset-map.js','runtime.js','app.js','edition.js','approval.js','colors.css','style.css','approval.css','burgundy.css','performance.css','fonts.css'].map(n=>'/'+emitted[n]);
+const shell=['asset-map.js','runtime.js','guides.js','consent.js','app.js','edition.js','approval.js','colors.css','style.css','approval.css','burgundy.css','performance.css','fonts.css'].map(n=>'/'+emitted[n]);
 const sw=`const VERSION=${JSON.stringify(version)},STATIC='hotel-static-'+VERSION,PAGES='hotel-pages-'+VERSION,CORE=${JSON.stringify(shell)};
 self.addEventListener('install',e=>e.waitUntil(caches.open(STATIC).then(c=>c.addAll(CORE))));
 self.addEventListener('activate',e=>e.waitUntil((async()=>{const keys=await caches.keys();for(const prefix of ['hotel-static-','hotel-pages-']){const old=keys.filter(k=>k.startsWith(prefix)&&k!==prefix+VERSION);for(const k of old.slice(0,-1))await caches.delete(k);}await self.clients.claim();})()));

@@ -118,7 +118,7 @@
   const key = url => url.pathname.replace(/\/$/, '') || '/';
   const collect = () => [...document.body.children].filter(n => n.tagName !== 'SCRIPT');
   const scriptsFor = parsed => [...parsed.querySelectorAll('script[src]')]
-    .map(s => s.getAttribute('src')).filter(src => !/runtime|asset-map|\/seo\./.test(src));
+    .map(s => s.getAttribute('src')).filter(src => !/runtime|asset-map|\/seo\.|\/guides\.|\/consent\./.test(src));
   async function execute(src, scope) {
     await new Promise((resolve, reject) => {
       const script = document.createElement('script'); script.src = new URL(src, location.origin).href;
