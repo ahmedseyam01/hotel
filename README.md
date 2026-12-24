@@ -96,4 +96,4 @@ Keep the client navigation shell and persistent model owner when integrating the
 
 ## Vercel
 
-`vercel.json` builds with `tools/vercel-build.mjs` into `dist/` and maps `?lang=` to the language snapshots. Production deployments are indexable using `HOTEL_SITE_ORIGIN`, or the Vercel production domain when it is not set; preview deployments stay `noindex`. Prerendering uses `@sparticuz/chromium`; if no browser can start, the build still succeeds with client-rendered pages.
+`vercel.json` builds with `tools/vercel-build.mjs` into `dist/` and maps `?lang=` to the language snapshots. Every deployment is `noindex` by default. To let search engines list the production site, set `HOTEL_INDEXABLE=1` in the Vercel production environment; it then uses `HOTEL_SITE_ORIGIN`, or the Vercel production domain when that is not set. Prerendering uses `@sparticuz/chromium`; if no browser can start, the build still succeeds with client-rendered pages.

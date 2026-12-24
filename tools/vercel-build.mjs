@@ -9,9 +9,11 @@ import {publicPath,routePath} from './seo.mjs';
 
 const root=resolve(dirname(fileURLToPath(import.meta.url)),'..'),dist=resolve(root,'dist');
 const production=!process.env.VERCEL_ENV||process.env.VERCEL_ENV==='production';
+// Hidden from search engines unless HOTEL_INDEXABLE=1 is set for the production environment.
+const indexable=production&&process.env.HOTEL_INDEXABLE==='1';
 const origin=process.env.HOTEL_SITE_ORIGIN||(process.env.VERCEL_PROJECT_PRODUCTION_URL?'https://'+process.env.VERCEL_PROJECT_PRODUCTION_URL:'https://bwsaharaskyhotel.com');
 // process.env is read at call time: the Chromium package sets its library paths when imported.
-const run=(script,extra={})=>spawnSync(process.execPath,[resolve(root,script)],{stdio:'inherit',env:{...process.env,HOTEL_SITE_ORIGIN:origin,HOTEL_INDEXABLE:production?'1':'0',...extra},timeout:10*60*1000}).status===0;
+const run=(script,extra={})=>spawnSync(process.execPath,[resolve(root,script)],{stdio:'inherit',env:{...process.env,HOTEL_SITE_ORIGIN:origin,HOTEL_INDEXABLE:indexable?'1':'0',...extra},timeout:10*60*1000}).status===0;
 
 if(!run('tools/build.mjs'))process.exit(1);
 
@@ -29,7 +31,7 @@ if(!prerendered){
  const {routes}=JSON.parse(await readFile(resolve(dist,'build-manifest.json'),'utf8'));
  for(const file of routes){
   const source=resolve(dist,'.'+file);
-  if(production&&publicPath(routePath(file))){
+  if(indexable&&publicPath(routePath(file))){
    const html=(await readFile(source,'utf8')).replace('<meta name="robots" content="noindex,nofollow">','<meta name="robots" content="index,follow">');
    await writeFile(source,html);
   }
@@ -41,4 +43,6 @@ if(!prerendered){
  }
 }
 if(!existsSync(resolve(dist,'localized/en/index.html')))throw new Error('Missing localized pages in dist/.');
-console.log(JSON.stringify({vercel:true,origin,indexable:production,prerendered:Boolean(prerendered)}));
+// Crawlers must be able to open a page to see its noindex tag, so robots.txt does not block them.
+if(!indexable)await writeFile(resolve(dist,'robots.txt'),'User-agent: *\nAllow: /\n');
+console.log(JSON.stringify({vercel:true,origin,indexable,prerendered:Boolean(prerendered)}));
