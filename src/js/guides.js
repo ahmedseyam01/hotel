@@ -10,7 +10,7 @@
    more:['Beds, maximum occupancy and what the rate includes are confirmed by the hotel, not by the photos.','نوع الأسرّة والحد الأقصى للضيوف وما يشمله السعر بيأكدهم الفندق، مش الصور.','床型、入住上限与房价包含项目以酒店确认为准，图片仅供参考。']},
   confirm:{q:['How do I confirm a reservation?','إزاي أأكد الحجز؟','如何确认预订？'],
    a:['Get five things from the hotel in writing: the room, the dates, the number of guests, the final price with what it includes, and the cancellation terms.','خد من الفندق خمس حاجات مكتوبة: الغرفة، والتواريخ، وعدد الضيوف، والسعر النهائي وما يشمله، وشروط الإلغاء.','请向酒店书面确认五项内容：房型、日期、人数、最终价格及包含项目、取消条款。'],
-   more:['Choosing dates on this website is only a preview and does not hold a room.','اختيار التواريخ على الموقع ده معاينة بس، ومش بيحجز غرفة.','在本网站选择日期仅为预览，并不会保留客房。']},
+   more:['Choosing dates on this website does not hold a room.','اختيار التواريخ على الموقع مش بيحجز غرفة.','在本网站选择日期并不会保留客房。']},
   paid:{q:['Does a booking confirmation mean I have paid?','تأكيد الحجز معناه إني دفعت؟','收到预订确认就代表已付款吗？'],
    a:['No. A room can be confirmed and still unpaid. Keep the confirmation and the payment receipt separately, and ask whether the hotel needs a deposit.','لا. ممكن الغرفة تتأكد من غير ما تكون مدفوعة. احتفظ بالتأكيد وإيصال الدفع كل واحد لوحده، واسأل لو الفندق محتاج عربون.','不是。客房可能已确认但尚未付款。请分别保存确认单与付款凭证，并询问是否需要订金。']},
   dome:{q:['Can I book the interactive 3D dome?','ينفع أحجز القبة اللي في الـ3D؟','可以预订3D互动穹顶吗？'],
@@ -21,7 +21,7 @@
   contact:{q:['How can I reach the hotel before I travel?','إزاي أتواصل مع الفندق قبل السفر؟','出行前如何联系酒店？'],
    a:['Call or WhatsApp <bdi dir="ltr" class="nowrap">+20 109 825 5777</bdi>, or write to bwsaharaskycamp@gmail.com. Add your dates, the number of guests and your question so the team can answer in one go.','اتصل أو ابعت واتساب على <bdi dir="ltr" class="nowrap">+20 109 825 5777</bdi>، أو راسل bwsaharaskycamp@gmail.com. اكتب تواريخك وعدد الضيوف وسؤالك عشان الفريق يرد مرة واحدة.','请致电或通过WhatsApp联系 <bdi dir="ltr" class="nowrap">+20 109 825 5777</bdi>，或发邮件至 bwsaharaskycamp@gmail.com。请附上日期、人数与问题，便于一次答复。']},
   terms:{q:['Where do I find the final cancellation terms?','ألاقي شروط الإلغاء النهائية فين؟','在哪里查看最终取消条款？'],
-   a:['They come with your room and rate, so ask the hotel for them before you confirm. The policy pages here are still drafts waiting for the hotel’s approval.','بتيجي مع الغرفة والسعر اللي اخترتهم، فاطلبها من الفندق قبل التأكيد. صفحات السياسات هنا لسه مسودة مستنية اعتماد الفندق.','条款随所选房型与房价而定，请在确认前向酒店索取。本站政策页面仍为草稿，等待酒店审核。']}
+   a:['They come with your room and rate, so ask the hotel for them before you confirm.','بتيجي مع الغرفة والسعر اللي اخترتهم، فاطلبها من الفندق قبل التأكيد.','条款随所选房型与房价而定，请在确认前向酒店索取。']}
  };
  // The lead answer, then the questions, shown on each page.
  const pages = {
